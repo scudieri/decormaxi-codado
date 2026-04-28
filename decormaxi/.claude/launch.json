@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "WordPress Apache Server",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "echo Apache already running && ping -n 86400 localhost > nul"],
+      "port": 80
+    }
+  ]
+}

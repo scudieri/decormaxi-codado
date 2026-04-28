@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quem Somos - Decor Maxi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---- Quem Somos specific styles ---- */
+    .about-section {
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+    .about-text h2 span { color: var(--text-green); }
+    .about-text p {
+      color: var(--text-gray);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .about-img-block {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .about-img-block img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--dark-green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .about-badge span {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      line-height: 1;
+    }
+
+    /* Timeline */
+    .timeline-section {
+      padding: 4rem 2rem;
+      background: var(--bg-light);
+    }
+    .timeline-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .timeline-track {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 3rem;
+      padding-top: 2rem;
+    }
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--text-green), var(--accent-gold));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      flex: 1;
+      text-align: center;
+      padding: 0 1rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-green);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px var(--text-green);
+    }
+    .timeline-year {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-green);
+      margin-bottom: 0.5rem;
+    }
+    .timeline-item h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-item p {
+      font-size: 0.875rem;
+      color: var(--text-gray);
+      line-height: 1.5;
+    }
+
+    /* Values */
+    .values-section {
+      padding: 5rem 2rem;
+      background: var(--dark-green);
+      color: #fff;
+    }
+    .values-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .values-inner .section-title { color: #fff; }
+    .values-inner .section-title span { color: var(--accent-gold); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .value-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .value-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.12);
+    }
+    .value-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .value-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 0.75rem;
+    }
+    .value-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img-block { order: -1; }
+      .about-img-block img { height: 260px; }
+      .timeline-track { flex-direction: column; gap: 2.5rem; }
+      .timeline-track::before { width: 3px; height: 100%; top: 0; left: 20px; right: auto; }
+      .timeline-item::before { top: 50%; left: 20px; transform: translate(-50%, -50%); }
+      .timeline-item { text-align: left; padding-left: 3rem; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/Logo-Decor-Maxi.png" alt="Decor Maxi" style="height: 45px;">
+      </a>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="quem-somos.html" style="color: var(--text-green);">Quem Somos</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="contato.html" class="btn-contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  
+  <!-- BACK BUTTON -->
+  <a href="javascript:history.back()" class="back-link" aria-label="Voltar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Voltar
+  </a>
+<!-- HERO -->
+  <section class="page-hero" style="padding: 8rem 2rem 4rem; text-align: center; background-color: var(--bg-light);">
+    <h1 style="font-size: 3rem; color: var(--text-dark); font-weight: 700; margin-bottom: 1rem;">Conheça a <span style="color: var(--text-green);">Decor Maxi</span></h1>
+    <p style="font-size: 1.1rem; color: var(--text-gray); max-width: 600px; margin: 0 auto;">Mais de 13 anos sendo parceira estratégica de fabricantes e indústrias em todo o Brasil.</p>
+  </section>
+
+  <!-- NOSSA HISTÓRIA -->
+  <section class="about-section">
+    <div class="about-inner">
+      <div class="about-text" data-reveal>
+        <h2>Nossa <span>história</span></h2>
+        <p>A Decor Maxi nasceu em 2012 em Curitiba, Paraná, com uma missão clara: ser a ponte entre as melhores fábricas de insumos do Brasil e os fabricantes de colchões, estofados e cortinas que buscam qualidade e eficiência.</p>
+        <p>Ao longo de mais de uma década, construímos relações sólidas com fornecedores e clientes, crescendo de forma consistente e nos tornando referência no setor de insumos para a indústria têxtil e moveleira do sul do Brasil.</p>
+        <p>Hoje, com mais de 500 clientes ativos e 1.000+ produtos em catálogo, seguimos com o mesmo compromisso do primeiro dia: entregar qualidade superior, com agilidade e atendimento personalizado.</p>
+      </div>
+      <div class="about-img-block" data-reveal data-delay="150">
+        <img src="assets/images/hero-banner-new.jpg" alt="Decor Maxi - Nossa fábrica">
+        <div class="about-badge">
+          <span>+13</span>
+          anos de mercado
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINHA DO TEMPO -->
+  <section class="timeline-section">
+    <div class="timeline-inner">
+      <h2 class="section-title" style="text-align:center;" data-reveal>Nossa <span style="color: var(--text-green);">trajetória</span></h2>
+      <div class="timeline-track">
+        <div class="timeline-item" data-reveal data-delay="100">
+          <div class="timeline-year">2012</div>
+          <h4>Fundação</h4>
+          <p>A Decor Maxi abre suas portas em Curitiba com foco em insumos para colchões e estofados.</p>
+        </div>
+        <div class="timeline-item" data-reveal data-delay="200">
+          <div class="timeline-year">2018</div>
+          <h4>Expansão</h4>
+          <p>Ampliamos o portfólio com linhas de cortinas e fechamos parcerias com as maiores fábricas do Brasil.</p>
+        </div>
+        <div class="timeline-item" data-reveal data-delay="300">
+          <div class="timeline-year">2024</div>
+          <h4>Liderança Regional</h4>
+          <p>Superamos 500 clientes ativos e 1.000 produtos em catálogo, consolidando nossa posição no mercado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="features-section" style="background: #fff;">
+    <div class="features-inner">
+      <h2 class="section-title" style="text-align:center;" data-reveal>Por que escolher a <span>Decor Maxi?</span></h2>
+      <div class="features-grid">
+        <div class="feature-card" data-reveal data-delay="100">
+          <div class="feature-icon">🏆</div>
+          <h3>Qualidade Garantida</h3>
+          <p>Produtos rigorosamente selecionados das melhores fábricas do Brasil. Cada item passa por controle de qualidade antes de chegar até você.</p>
+        </div>
+        <div class="feature-card" data-reveal data-delay="200">
+          <div class="feature-icon">🚚</div>
+          <h3>Entrega em Todo o Brasil</h3>
+          <p>Logística eficiente para entregar seus pedidos rapidamente, de Curitiba para qualquer estado. Direto da fábrica para sua linha de produção.</p>
+        </div>
+        <div class="feature-card" data-reveal data-delay="300">
+          <div class="feature-icon">🤝</div>
+          <h3>Suporte B2B Especializado</h3>
+          <p>Atendimento dedicado para indústrias. Nossa equipe conhece profundamente cada produto e está pronta para recomendar a melhor solução.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="values-section">
+    <div class="values-inner">
+      <h2 class="section-title" data-reveal>Nossos <span>Valores</span></h2>
+      <div class="values-grid">
+        <div class="value-card" data-reveal data-delay="100">
+          <div class="value-icon">💎</div>
+          <h3>Compromisso</h3>
+          <p>Cumprimos o que prometemos. Prazos, qualidade e atendimento são tratados com seriedade em cada pedido.</p>
+        </div>
+        <div class="value-card" data-reveal data-delay="200">
+          <div class="value-icon">✅</div>
+          <h3>Qualidade</h3>
+          <p>Nunca abrimos mão da qualidade. Trabalhamos apenas com fornecedores que atendem nossos altos padrões.</p>
+        </div>
+        <div class="value-card" data-reveal data-delay="300">
+          <div class="value-icon">🤝</div>
+          <h3>Parceria</h3>
+          <p>Vemos nossos clientes como parceiros de longo prazo. Seu crescimento é o nosso crescimento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- FOOTER DARK -->
+  <footer class="footer-dark">
+    <div class="footer-dark-container">
+      <div class="footer-col">
+        <img src="assets/images/Logo-Decor-Maxi-curvas1-1.png" alt="Decor Maxi" class="footer-logo-img">
+        <p class="footer-tagline">Insumos de qualidade superior para colchões, estofaria e cortinas. Direto da fábrica.</p>
+        <div class="social-icons">
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Links Rápidos</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="quem-somos.html">Quem Somos</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="colchoes.html">Colchões</a></li>
+          <li><a href="estofaria.html">Estofaria</a></li>
+          <li><a href="cortinas.html">Cortinas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <p>R. Antônio Simões Cardoso, 319<br>Uberaba, Curitiba – PR</p>
+        <p>Tel: (41) 3369-1249</p>
+        <p>contato@decormaxi.com.br</p>
+        <p class="footer-hours">Seg–Sex: 8h às 18h</p>
+      </div>
+    </div>
+    <div class="footer-dark-bottom">
+      <p>&copy; 2026 Decor Maxi. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a href="https://wa.me/554133691249?text=Ol%C3%A1%21+Gostaria+de+mais+informa%C3%A7%C3%B5es+sobre+os+produtos+da+Decor+Maxi." class="whatsapp-float" target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <span class="whatsapp-label">Falar no WhatsApp</span>
+  </a>
+  <button class="scroll-top" aria-label="Voltar ao topo">↑</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
